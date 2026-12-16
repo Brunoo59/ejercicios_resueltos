@@ -1,35 +1,29 @@
+def loose_change(cents):
+    
+    if cents < 0:
+        cents = 0
+    cents = int(cents)
 
-def loose_change(amount):
- 
-    coin_keys = ['Nickels', 'Pennies', 'Dimes', 'Quarters']
-    coin_values = [5, 1, 10, 25]
+    change = {}
 
-    wallet = dict(zip(coin_keys, coin_values))
+    change['Quarters'] = cents // 25
+    cents = cents % 25
 
-    coins = list(sorted(wallet.values()))
+    change['Dimes'] = cents // 10
+    cents = cents % 10
 
-    change = []
-    coins_available = len(coins) - 1
-    while cents > 0 and coins_available >= 0:
-        if cents >= coins[coins_available]:
-            cents -= coins[coins_available]
-            change.append(coins[coins_available])
-        else:
-            coins_available -= 1
+    change['Nickels'] = cents // 5
+    cents = cents % 5
 
- 
-    change_dict = dict.fromkeys(coin_keys, 0)
-    for coin in change:
-        for coin_name in wallet:
-            if wallet[coin_name] == coin:
-                change_dict[coin_name] += 1
+    change['Pennies'] = cents
 
-    return change_dict
+    return change
+
 
 if __name__ == "__main__":
 
     assert loose_change(29) == {'Nickels': 0, 'Pennies': 4, 'Dimes': 0, 'Quarters': 1}
-    # assert loose_change(91) == {'Nickels': 1, 'Pennies': 1, 'Dimes': 1, 'Quarters': 3}
-    # assert loose_change(0) == {'Nickels': 0, 'Pennies': 0, 'Dimes': 0, 'Quarters': 0}
-    # assert loose_change(-2) == {'Nickels': 0, 'Pennies': 0, 'Dimes': 0, 'Quarters': 0}
-    # assert loose_change(3.9) == {'Nickels': 0, 'Pennies': 3, 'Dimes': 0, 'Quarters': 0}
+    assert loose_change(91) == {'Nickels': 1, 'Pennies': 1, 'Dimes': 1, 'Quarters': 3}
+    assert loose_change(0) == {'Nickels': 0, 'Pennies': 0, 'Dimes': 0, 'Quarters': 0}
+    assert loose_change(-2) == {'Nickels': 0, 'Pennies': 0, 'Dimes': 0, 'Quarters': 0}
+    assert loose_change(3.9) == {'Nickels': 0, 'Pennies': 3, 'Dimes': 0, 'Quarters': 0}
